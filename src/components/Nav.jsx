@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { downloadResume, viewResume } from '../resume'
+import { RESUME_PDF } from '../resume'
 
 const navLinks = [
-  { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
+  { label: 'Experience', href: '#journey' },
   { label: 'Skills', href: '#skills' },
-  { label: 'Journey', href: '#journey' },
+  { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -18,7 +18,7 @@ export default function Nav({ darkMode, setDarkMode }) {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 18)
-      const sections = ['home', 'about', 'projects', 'skills', 'journey', 'contact']
+      const sections = ['home', 'projects', 'journey', 'skills', 'about', 'contact']
       for (const id of [...sections].reverse()) {
         const el = document.getElementById(id)
         if (el && window.scrollY >= el.offsetTop - 140) {
@@ -115,8 +115,9 @@ export default function Nav({ darkMode, setDarkMode }) {
                 )}
               </button>
               <a
-                href="#"
-                onClick={(e) => { e.preventDefault(); viewResume(); }}
+                href={RESUME_PDF}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group flex items-center gap-2 px-5 py-2.5 text-[13.5px] font-bold text-white rounded-full transition-all shadow-[0_6px_20px_rgba(124,58,237,0.38)] hover:shadow-[0_10px_30px_rgba(236,72,153,0.45)] hover:-translate-y-0.5"
                 style={{
                   background: 'linear-gradient(135deg, #2563EB 0%, #7C3AED 50%, #EC4899 100%)',
@@ -140,6 +141,7 @@ export default function Nav({ darkMode, setDarkMode }) {
               <button
                 onClick={() => setDarkMode(!darkMode)}
                 className="w-9 h-9 flex items-center justify-center rounded-full bg-white/70 dark:bg-white/10 text-[#525252] dark:text-white"
+                aria-label="Toggle dark mode"
               >
                 {darkMode ? '☀' : '☾'}
               </button>
@@ -147,6 +149,7 @@ export default function Nav({ darkMode, setDarkMode }) {
                 onClick={() => setMobileOpen(!mobileOpen)}
                 className="w-9 h-9 flex flex-col items-center justify-center gap-1.5 text-[#141414] dark:text-white rounded-full bg-white/70 dark:bg-white/10"
                 aria-label="Menu"
+                aria-expanded={mobileOpen}
               >
                 <span className={`block w-5 h-0.5 bg-current rounded-full transition-all ${mobileOpen ? 'rotate-45 translate-y-2' : ''}`} />
                 <span className={`block w-5 h-0.5 bg-current rounded-full transition-all ${mobileOpen ? 'opacity-0' : ''}`} />
@@ -177,8 +180,10 @@ export default function Nav({ darkMode, setDarkMode }) {
               ))}
               <div className="h-px bg-black/5 dark:bg-white/10 mx-3 my-2"/>
               <a
-                href="#"
-                onClick={(e) => { e.preventDefault(); setMobileOpen(false); viewResume(); }}
+                href={RESUME_PDF}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
                 className="mx-1 mt-2 flex items-center justify-center gap-1.5 px-4 py-3.5 text-sm font-semibold text-white rounded-2xl"
                 style={{ background: 'linear-gradient(135deg, #2563EB, #7C3AED, #EC4899)' }}
               >

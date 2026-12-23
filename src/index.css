@@ -149,6 +149,28 @@ table {
     linear-gradient(90deg, rgba(37,99,235,0.08) 1px, transparent 1px);
 }
 
+html { background: #FAFAF8; }
+html.dark { background: #0D0D0D; }
+
+/* ── Shared building blocks ───────────────────────────── */
+section[id] { scroll-margin-top: 60px; }
+
+:where(a, button, input, textarea):focus-visible {
+  outline: 2px solid #7C3AED;
+  outline-offset: 3px;
+}
+.dark :where(a, button, input, textarea):focus-visible { outline-color: #C4B5FD; }
+
+@layer components {
+  .text-muted { @apply text-[#52525E] dark:text-[#B0B0C0]; }
+  .card { @apply rounded-3xl overflow-hidden bg-white/90 dark:bg-[#101016]/90 border border-black/[0.07] dark:border-white/[0.09]; }
+  .chip { @apply inline-flex items-center px-3 py-1.5 rounded-full text-[13px] font-medium text-[#3F3F50] dark:text-[#D4D4E0] bg-black/[0.03] dark:bg-white/[0.05] border border-black/10 dark:border-white/[0.12]; }
+  .btn-primary { @apply inline-flex items-center gap-2 px-6 py-3 rounded-full text-[15px] font-semibold text-white bg-[#6D28D9] hover:bg-[#5B21B6] transition-colors cursor-pointer; }
+  .btn-secondary { @apply inline-flex items-center gap-2 px-6 py-3 rounded-full text-[15px] font-semibold text-[#141414] dark:text-white border border-black/20 dark:border-white/25 hover:border-[#7C3AED] dark:hover:border-[#C4B5FD] transition-colors cursor-pointer; }
+  .field-label { @apply block mb-2 text-sm font-semibold text-[#0B0B12] dark:text-white; }
+  .field { @apply w-full px-4 py-3 rounded-xl text-base bg-white dark:bg-[#0B0B10] border border-black/20 dark:border-white/20 text-[#141414] dark:text-white placeholder:text-[#71717A] dark:placeholder:text-[#8A8A9A]; }
+}
+
 /* ── Liquid background: still aurora shown under/without WebGL ── */
 .fluid-fallback {
   background:

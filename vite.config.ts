@@ -84,7 +84,9 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
   const title = config.title ?? "Figma Make App"
   const description = config.description ?? ''
   const favicon = config.icons?.icon ?? ''
-  const socialImage = config.openGraph?.image ?? ''
+  // Link previews need an absolute image URL; Netlify provides the site address as URL.
+  const image = config.openGraph?.image ?? ''
+  const socialImage = image.startsWith('/') ? `${process.env.URL ?? ''}${image}` : image
   const language = sanitizeHtmlValue(config.language) || 'en'
   const googleAnalyticsId = sanitizeHtmlValue(config.analytics?.googleAnalyticsId)
   const headStart = config.customScripts?.headStart ?? ''
