@@ -144,3 +144,12 @@
 *.stl                filter=lfs diff=lfs merge=lfs -text
 *.nc                 filter=lfs diff=lfs merge=lfs -text
 *.mat                filter=lfs diff=lfs merge=lfs -text
+
+# ---------------------------------------------------------------------------
+# Files the live site serves: kept out of LFS, because a host that does not
+# fetch LFS would publish a broken photo and resume.
+# ---------------------------------------------------------------------------
+*.jpeg               -filter -diff -merge -text
+*.jpg                -filter -diff -merge -text
+*.png                -filter -diff -merge -text
+*.pdf                -filter -diff -merge -text

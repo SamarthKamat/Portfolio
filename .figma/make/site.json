@@ -1,10 +1,14 @@
 {
-  "description": "Create a stunning online portfolio to showcase your work and skills, making it easy for potential clients and employers to discover your talent.",
+  "description": "PGDM Big Data Analytics student at Goa Institute of Management with a Computer Engineering degree. See live Power BI, AI and machine learning projects. Open to Summer 2027 internships.",
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,
     "ignoreReducedMotion": false
+  },
+  "title": "Samarth Kamat | Data & Business Analytics",
+  "openGraph": {
+    "image": "/og.jpg"
   }
 }

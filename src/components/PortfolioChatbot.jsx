@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { downloadResume, viewResume, RESUME_FILENAME } from "../resume"
+import { PHONE_LABEL } from "../profile"
 
-const STORAGE_KEY = "samarth-portfolio-chatbot-history-v2"
+const STORAGE_KEY = "samarth-portfolio-chatbot-history-v3"
 
 const quickPrompts = [
   "Give me a 30-second elevator pitch of Samarth.",
@@ -124,7 +125,7 @@ const knowledgeTopics = [
     title: "Retail Sales Analytics Dashboard — Deep Dive",
     keywords: ["retail dashboard", "retail sales", "power bi dashboard", "dax dashboard", "maharashtra", "furniture", "profit swing", "sales analysis", "kpi cards", "slicers", "case study 1", "first project"],
     answer:
-      "Project 1: Retail Sales Analytics Dashboard\n\nPlatform: Power BI with custom DAX measures\n\nWhat it does: End-to-end business intelligence analysis of multi-state retail sales across 4 states and 4 product categories.\n\nKey outputs surfaced:\n• Top-performing state: Maharashtra (25.1% state share, ₹72.3K profit)\n• Top category: Furniture (62.6% qty share, ₹48.2K)\n• Monthly profit swing visualized: -₹3.7K (May) → +₹10.3K (Nov) — a 3.58× profit multiplier from trough to peak\n• ₹287.5K Total Sales · 12,847 Units Sold · ₹22.4 Avg Order Value\n\nBuilt with: KPI cards, state/category slicers, DAX measures for YoY, MTD, PTYD comparisons, monthly bar charts, category-wise progress bars, and publishing to the Power BI service.\n\nLive dashboard link is available via the buttons below.",
+      "Project 1: Retail Sales Analytics Dashboard\n\nPlatform: Power BI with custom DAX measures\n\nWhat it does: End-to-end business intelligence analysis of multi-state retail sales across states and product categories.\n\nKey findings:\n• Top profit-generating state: Maharashtra\n• Leading category: Furniture (62.6% of quantity sold)\n• Monthly profit moved from -₹3.7K (May) to +₹10.3K (November)\n\nBuilt with: KPI cards, slicers and DAX-based visuals.\n\nLive dashboard link is available via the buttons below.",
     actions: [
       { label: "Open Live Dashboard", type: "link", href: "https://app.powerbi.com/view?r=eyJrIjoiMDUwNjdiNGQtMjZiNi00YTE4LTgzZmItOTU5M2M1OWMwZGQyIiwidCI6IjFmNDM2ODQxLWZkMzEtNGFhYy1iNDkyLTlkMWI2OTJjMTU3YiIsImMiOjEwfQ%3D%3D&pageName=f4ea9e8b45a4ae323ccb", target: "_blank" },
       { label: "Projects Section", type: "section", target: "projects" },
@@ -147,7 +148,7 @@ const knowledgeTopics = [
     title: "Speech-Based Multi-Disease Detection — Deep Dive",
     keywords: ["disease detection", "speech detection", "lstm project", "stacked lstm", "flask app", "clinical ai", "audio feature", "keras", "tensorflow", "speech model", "case study 3", "third project", "ml project"],
     answer:
-      "Project 3: Speech-Based Multi-Disease Detection System\n\nConcept: Use human speech as a non-invasive screening signal for multi-disease detection. The hypothesis is that clinically relevant audio markers exist in speech for multiple conditions.\n\nArchitecture — a two-phase Stacked LSTM pipeline:\n① Phase 1 (Audio Feature Engineering): Extract engineered audio features from raw speech waveforms (MFCCs, spectral features, etc.).\n② Phase 2 (Stacked LSTM Layers): Feed fused engineered features + learned embeddings through stacked recurrent layers for final disease classification.\n\nReported model accuracies on the project card: 92.06% and 70.37% (task-specific / disease-specific evaluations as shown on the portfolio).\n\nDeployment: Full Flask web app deployed with real-time prediction interface. Not a notebook-only prototype.\n\nLive app: multi-disease-detection.netlify.app",
+      "Project 3: Speech-Based Multi-Disease Detection System\n\nConcept: Use human speech as a non-invasive screening signal for multi-disease detection. The hypothesis is that clinically relevant audio markers exist in speech for multiple conditions.\n\nHow it works:\n① Engineered audio features are fused with deep audio embeddings.\n② Phase 1 (stacked LSTM) screens healthy vs at-risk speech: 92.06% accuracy.\n③ Phase 2 classifies the condition: 70.37% multi-class accuracy.\n\nIt runs as a Flask-powered web app. It is an academic prototype, not a medical device.\n\nLive app: multi-disease-detection.netlify.app",
     actions: [
       { label: "Open Disease Detection App", type: "link", href: "https://multi-disease-detection.netlify.app/", target: "_blank" },
       { label: "Projects Section", type: "section", target: "projects" },
@@ -159,7 +160,7 @@ const knowledgeTopics = [
     title: "Full Skills & Tech Stack",
     keywords: ["skills", "tools", "technologies", "tech stack", "what does he know", "languages", "python", "sql", "power bi", "react", "flask", "machine learning", "full list of skills", "all tools", "capabilities"],
     answer:
-      "Samarth's technical toolkit, grouped by domain:\n\n① Data Analytics & BI\nExploratory Data Analysis (EDA) · Statistical Analysis & Inference · Data Cleaning & Wrangling · KPI / Metric Design · Power BI Dashboards · DAX · Slicers · Publishing · Business Storytelling\n\n② Programming & Engineering\nPython · Pandas · NumPy · Matplotlib · Scikit-learn · OpenCV · C & C++ · SQL (Joins, Window Functions, Aggregations) · JavaScript & R basics\n\n③ AI / Machine Learning\nGemini API · Prompt Engineering · TensorFlow / Keras · LSTM · Stacked Neural Nets · Audio Feature Extraction · Regression · Classification · Decision Trees · Forecasting · Model Evaluation\n\n④ Web & Full-Stack Delivery\nReact · UI components · Flask · REST APIs · OpenCV Pipelines · GitHub · Version Control · Rapid Prototyping / MVP · Text-to-Speech systems\n\n⑤ Productivity / Consulting Suite\nAdvanced Excel · Formulas · Pivots · LaTeX · Consulting-style slide decks\n\nFull ranked proficiency bars are visualized in the Skills section.",
+      "Samarth's technical toolkit, grouped by domain:\n\n① Data Analytics & BI\nExploratory Data Analysis (EDA) · Statistical Analysis & Inference · Data Cleaning & Wrangling · KPI / Metric Design · Power BI Dashboards · DAX · Slicers · Publishing · Business Storytelling\n\n② Programming & Engineering\nPython · Pandas · NumPy · Matplotlib · Scikit-learn · OpenCV · C & C++ · SQL (Joins, Window Functions, Aggregations) · JavaScript & R basics\n\n③ AI / Machine Learning\nGemini API · Prompt Engineering · TensorFlow / Keras · LSTM · Stacked Neural Nets · Audio Feature Extraction · Regression · Classification · Decision Trees · Forecasting · Model Evaluation\n\n④ Web & Full-Stack Delivery\nReact · UI components · Flask · REST APIs · OpenCV Pipelines · GitHub · Version Control · Rapid Prototyping / MVP · Text-to-Speech systems\n\n⑤ Productivity / Consulting Suite\nAdvanced Excel · Formulas · Pivots · LaTeX · Consulting-style slide decks",
     actions: [
       { label: "Skills Section", type: "section", target: "skills" },
       { label: "View Projects", type: "section", target: "projects" },
@@ -167,10 +168,10 @@ const knowledgeTopics = [
   },
   {
     id: "skills_ranked",
-    title: "Ranked Core Proficiencies (Strongest First)",
-    keywords: ["ranked skills", "strongest", "best at", "most proficient", "proficient", "good at", "core skills", "ranked", "order", "top skills", "best skills"],
+    title: "Core Skills",
+    keywords: ["skills", "strongest", "best at", "most proficient", "proficient", "good at", "core skills", "ranked", "order", "top skills", "best skills"],
     answer:
-      "Based on the ranked proficiency visualization on the portfolio, Samarth is strongest at the top and grows depth as you go down:\n\n1. Python · Pandas · NumPy — EDA, data wrangling, ML pipelines\n2. Power BI · DAX — Slicers, KPI cards, dashboards, publishing\n3. Advanced Excel · LaTeX · Decks — Formulas, pivots, consulting-style slides\n4. C / C++ · DSA Foundations — Engineering foundations, OpenCV projects\n5. SQL & Data Querying — Joins, window functions, aggregations\n6. Machine Learning (Scikit-learn) — Classification, Regression, Trees, Eval\n7. Neural Networks (Keras/TensorFlow) — LSTM, speech models, stacked architectures\n8. React · Flask · Full Stack — UI components, APIs, deployment-ready apps",
+      "Samarth's core skills, with the work behind each:\n\n• Power BI · DAX · Excel — retail sales dashboard\n• Python · pandas · NumPy · matplotlib — survey analysis at ITG\n• scikit-learn · Keras · Librosa — disease detection from speech\n• Gemini API · Prompt engineering — AI briefing platform\n• React · Flask — Text-to-Speech app at ITG\n• OpenCV — image processing at ITG",
     actions: [
       { label: "Open Skills Section", type: "section", target: "skills" },
     ],
@@ -180,7 +181,7 @@ const knowledgeTopics = [
     title: "All Certifications & Scholarships",
     keywords: ["certifications", "all certifications", "certificates", "courses", "credentials", "google ai essentials", "be10x", "nptel", "ccrt", "scholarship", "awards", "badges", "coursera"],
     answer:
-      "Complete list of Samarth's certifications and scholarships:\n\n① Google AI Essentials (Coursera) — 5-course Specialisation (2026)\n   Verified · Active | Issuer: Coursera · Google | Focus: Prompt Engineering, AI, Productivity\n\n② Be10X AI Tools & Claude Workshop (2026)\n   Workshop Certified | Focus: AI-powered presentations, data workflows, debugging\n\n③ NPTEL Enthusiast — IIT Madras (2024)\n   8+ Exams Cleared | Consistent performance across NPTEL semesters\n\n④ NPTEL Motivated Learner — IIT Madras (2025)\n   4 consecutive semesters of sustained course completion\n\n⑤ Government of India CCRT Scholarship — Indian Classical Music (2019–21)\n   ₹48,000 Talent Grant awarded across 2 years for Indian Classical Music / Harmonium",
+      "Complete list of Samarth's certifications and scholarships:\n\n① Google AI Essentials (Coursera) — 5-course Specialisation (2026)\n   Verified · Active | Issuer: Coursera · Google | Focus: Prompt Engineering, AI, Productivity\n\n② Be10X AI Tools & Claude Workshop (2026)\n   Workshop Certified | Focus: AI-powered presentations, data workflows, debugging\n\n③ NPTEL Enthusiast — IIT Madras (2024)\n   Appeared in 8+ exams with a 75%+ pass rate\n\n④ NPTEL Motivated Learner — IIT Madras (2025)\n   Exam participation across 4 semesters with a 75%+ pass rate\n\n⑤ Government of India CCRT Scholarship — Indian Classical Music (2019–21)\n   ₹48,000 Talent Grant awarded across 2 years for Indian Classical Music / Harmonium",
     actions: [
       { label: "Google AI Essentials", type: "link", href: "https://coursera.org/share/8ee860a09d5f4987c0efd0021b7e552e", target: "_blank" },
       { label: "Be10X Workshop", type: "link", href: "https://certx.in/certificate/0270772f-3809-4400-b29b-1e1c61cd09971643660", target: "_blank" },
@@ -247,7 +248,7 @@ const knowledgeTopics = [
     title: "Beyond Work — Personal Dimension (All 5)",
     keywords: ["beyond work", "personal", "personal interests", "hobbies", "life outside", "interests", "extracurricular", "personal dimension", "badminton", "harmonium", "leadership", "nptel", "continuous learning"],
     answer:
-      "Beyond analytics and code, Samarth has 5 strong personal signals on the portfolio:\n\n🏸 Badminton — Goa University Inter-Collegiate Champion (2023–24). Part of the GCE Men's Badminton Team. Also Team Auction Coordinator since 2023.\n\n◈ Leadership — Events, teams and coordination at scale. From Head Coordinator at HAPPENINGS fest to sustained Team Auction Coordinator work.\n\n♪ Harmonium / Indian Classical Music — Represented Goa at National Kala Utsav. State-level 1st place in Harmonium competition. Govt of India CCRT Scholarship (₹48K over 2 years, 2019–21).\n\n⌘ NPTEL Courses — 8+ certified courses cleared, 75%+ pass rate consistency. Recognised as NPTEL Enthusiast and NPTEL Motivated Learner.\n\n∞ Continuous Learning — Active upskilling beyond coursework: Google AI Essentials 5-course Specialization on Coursera, Be10X AI Tools & Claude workshop certification.",
+      "Beyond analytics and code, Samarth has 5 strong personal signals on the portfolio:\n\n🏸 Badminton — Goa University Inter-Collegiate Champion (2023–24). Part of the GCE Men's Badminton Team. Also Team Auction Coordinator since 2023.\n\n◈ Leadership — Events, teams and coordination at scale. From Head Coordinator at HAPPENINGS fest to sustained Team Auction Coordinator work.\n\n♪ Harmonium / Indian Classical Music — Represented Goa at National Kala Utsav. State-level 1st place in Harmonium competition. Govt of India CCRT Scholarship (₹48K over 2 years, 2019–21).\n\n⌘ NPTEL Courses — Appeared in 8+ exams with a 75%+ pass rate. Recognised as NPTEL Enthusiast and NPTEL Motivated Learner.\n\n∞ Continuous Learning — Active upskilling beyond coursework: Google AI Essentials 5-course Specialization on Coursera, Be10X AI Tools & Claude workshop certification.",
     actions: [
       { label: "Beyond Work (About)", type: "section", target: "about" },
       { label: "Certifications (Skills)", type: "section", target: "skills" },
@@ -280,7 +281,7 @@ const knowledgeTopics = [
     title: "Availability & Target Roles",
     keywords: ["available", "availability", "open to", "hiring", "looking for", "roles", "target roles", "position", "opportunities", "summer 2027", "internship", "summer internship", "full time", "full-time", "which roles", "seeking", "employment", "job openings"],
     answer:
-      "Samarth is currently OPEN to the following:\n\n▸ Summer 2027 Internships (analytics/consulting/product/BI intern roles)\n▸ Full-time roles in the following functions:\n\n   • Business Analytics\n   • Data Analytics\n   • Product Analytics\n   • Business Intelligence\n   • Strategy & Consulting\n\nHe can start conversations with recruiters immediately. Response time advertised on the contact section: responding within 24 hours.\n\nThe site's hero section also displays a live green availability badge confirming 'Summer Internship 2027 · Available'.",
+      "Samarth is currently OPEN to the following:\n\n▸ Summer 2027 Internships (analytics/consulting/product/BI intern roles)\n▸ Full-time roles in the following functions:\n\n   • Business Analytics\n   • Data Analytics\n   • Product Analytics\n   • Business Intelligence\n   • Strategy & Consulting\n\nHe can start conversations with recruiters immediately.\n\nThe site's hero section also displays a live green availability badge confirming 'Summer Internship 2027 · Available'.",
     actions: [
       { label: "Contact Section", type: "section", target: "contact" },
       { label: "Home / Hero Section", type: "section", target: "home" },
@@ -292,7 +293,7 @@ const knowledgeTopics = [
     title: "Full Contact Details",
     keywords: ["contact", "how to contact", "full contact", "all contact", "contact details", "reach out", "get in touch", "email samarth", "phone number", "linkedin samarth", "connect", "message samarth", "direct contact"],
     answer:
-      "You can reach Samarth through any of the channels below. Response time is advertised as within 24 hours.\n\n📧 Email\n  samarth.kamat2026b@gim.ac.in\n\n📞 Phone / WhatsApp / Call\n  +91-7709085986\n\n💼 LinkedIn\n  linkedin.com/in/samarthkamat\n\n📄 Resume\n  Available for download/view from the Home section, Nav bar, Contact section, Footer, and below.\n\n✉️ Direct Message Form\n  A full contact form (Name · Email · Message) is also present on the Contact section of the site.",
+      `You can reach Samarth through any of the channels below.\n\n📧 Email\n  samarth.kamat2026b@gim.ac.in\n\n📞 Phone\n  ${PHONE_LABEL}\n\n💼 LinkedIn\n  linkedin.com/in/samarthkamat\n\n📄 Resume\n  Available for download/view from the Home section, Nav bar, Contact section, Footer, and below.\n\n✉️ Direct Message Form\n  The Contact section has a form that writes the email for you.`,
     actions: [
       { label: "Email Samarth", type: "link", href: "mailto:samarth.kamat2026b@gim.ac.in" },
       { label: "Open LinkedIn", type: "link", href: "https://linkedin.com/in/samarthkamat", target: "_blank" },
@@ -338,7 +339,7 @@ const knowledgeTopics = [
     title: "What Recruiters / Companies Should Know",
     keywords: ["recruiters", "companies", "for recruiters", "hiring managers", "what should i know as a recruiter", "i am hiring", "if i am a recruiter", "looking to hire", "as an employer", "company fit", "ideal role"],
     answer:
-      "If you are a recruiter or hiring manager, here is the compressed case for Samarth:\n\n▸ Ideal roles: Summer 2027 internships OR full-time roles in Business Analytics · Data Analytics · Product Analytics · Business Intelligence · Strategy & Consulting.\n\n▸ Why he stands out: Computer Engineering degree + PGDM Big Data Analytics = rare combination. Most candidates can either build analytical outputs OR ship code. Samarth does both, and can present to leadership with a business-school framework.\n\n▸ Proof of delivery: Published Power BI dashboard · Live React/Gemini AI application · Flask-deployed speech ML model · React/Flask TTS app from internship.\n\n▸ Soft-signal validation: 1st place at TEKFEST (time-pressured analytical competition) · Goa University badminton champion (competitive discipline) · 2+ years team auction strategy + event leadership.\n\n▸ Reach him within 24h at samarth.kamat2026b@gim.ac.in · +91-7709085986 · linkedin.com/in/samarthkamat",
+      `If you are a recruiter or hiring manager, here is the compressed case for Samarth:\n\n▸ Ideal roles: Summer 2027 internships OR full-time roles in Business Analytics · Data Analytics · Product Analytics · Business Intelligence · Strategy & Consulting.\n\n▸ Why he stands out: Computer Engineering degree + PGDM Big Data Analytics = rare combination. Most candidates can either build analytical outputs OR ship code. Samarth does both, and can present to leadership with a business-school framework.\n\n▸ Proof of delivery: Published Power BI dashboard · Live React/Gemini AI application · Flask-deployed speech ML model · React/Flask TTS app from internship.\n\n▸ Soft-signal validation: 1st place at TEKFEST (time-pressured analytical competition) · Goa University badminton champion (competitive discipline) · 2+ years team auction strategy + event leadership.\n\n▸ Reach him at samarth.kamat2026b@gim.ac.in · ${PHONE_LABEL} · linkedin.com/in/samarthkamat`,
     actions: [
       { label: "Email Him Directly", type: "link", href: "mailto:samarth.kamat2026b@gim.ac.in" },
       { label: "Open LinkedIn", type: "link", href: "https://linkedin.com/in/samarthkamat", target: "_blank" },
@@ -350,7 +351,7 @@ const knowledgeTopics = [
     title: "Greeting & Intro",
     keywords: ["hi", "hello", "hey", "yo", "hola", "good morning", "good afternoon", "good evening", "greetings", "hey there"],
     answer:
-      "Hi 👋 I'm Samarth's AI portfolio assistant. I can answer any question about his background, education, 3 flagship projects, technical stack, certifications, internship and leadership experience, availability for Summer 2027 internships and full-time roles, and contact details.\n\nQuick suggestions:\n• 'Give me an elevator pitch of Samarth'\n• 'Walk me through his 3 projects'\n• 'What roles is he targeting?'\n• 'How do I contact him?'",
+      "Hi 👋 I'm Samarth's portfolio assistant. I can answer any question about his background, education, 3 flagship projects, technical stack, certifications, internship and leadership experience, availability for Summer 2027 internships and full-time roles, and contact details.\n\nQuick suggestions:\n• 'Give me an elevator pitch of Samarth'\n• 'Walk me through his 3 projects'\n• 'What roles is he targeting?'\n• 'How do I contact him?'",
     actions: [
       { label: "Elevator Pitch", type: "prompt", target: "Give me a 30-second elevator pitch of Samarth." },
       { label: "3 Key Projects", type: "prompt", target: "Walk me through his 3 strongest projects." },
@@ -362,7 +363,7 @@ const knowledgeTopics = [
     title: "Thank You Response",
     keywords: ["thank", "thanks", "thank you", "ty", "appreciate", "appreciated", "helpful", "that helps"],
     answer:
-      "You're welcome 😊 If you'd like to continue exploring, I can walk you through specific project details, ranked skills and certifications, career journey highlights, open roles Samarth is targeting, or connect you directly with contact options. Just ask!",
+      "You're welcome 😊 If you'd like to continue exploring, I can walk you through specific project details, skills and certifications, career journey highlights, open roles Samarth is targeting, or connect you directly with contact options. Just ask!",
     actions: [
       { label: "Deep-dive Projects", type: "section", target: "projects" },
       { label: "Ranked Skills", type: "section", target: "skills" },
@@ -374,7 +375,7 @@ const knowledgeTopics = [
     title: "Chatbot Capabilities / Help",
     keywords: ["help", "what can you do", "capabilities", "features", "how to use", "who are you", "what are you", "how does this work", "commands"],
     answer:
-      "I'm Samarth's built-in AI portfolio assistant. Here is everything I can help with:\n\n🤵 PROFILE\n• Elevator pitch, background, differentiators, why hire, 4-step work approach\n\n🎓 EDUCATION\n• PGDM at GIM, B.E. Computer Engineering, HSC, SSC, full timeline\n\n💼 PROJECTS\n• All 3 flagship projects · Power BI Retail Dashboard · Gemini AI Briefing · Stacked LSTM speech disease detection · Live app links\n\n🛠️ SKILLS & CERTS\n• Ranked core proficiencies · Full skills by category · All 5 certifications\n\n🚀 JOURNEY\n• ITG internship · Badminton leadership · TEKFEST 1st place · Auction strategy\n\n🏸 BEYOND WORK\n• Badminton championship · Harmonium / CCRT scholarship · NPTEL · Continuous learning\n\n📬 HIRING & CONTACT\n• Target roles · Summer 2027 availability · Full contact details · Resume\n\nI also support quick actions like jumping to any section, opening live project links, or opening the resume in a new tab.",
+      "I'm Samarth's built-in portfolio assistant. Here is everything I can help with:\n\n🤵 PROFILE\n• Elevator pitch, background, differentiators, why hire, 4-step work approach\n\n🎓 EDUCATION\n• PGDM at GIM, B.E. Computer Engineering, HSC, SSC, full timeline\n\n💼 PROJECTS\n• All 3 flagship projects · Power BI Retail Dashboard · Gemini AI Briefing · Stacked LSTM speech disease detection · Live app links\n\n🛠️ SKILLS & CERTS\n• Ranked core proficiencies · Full skills by category · All 5 certifications\n\n🚀 JOURNEY\n• ITG internship · Badminton leadership · TEKFEST 1st place · Auction strategy\n\n🏸 BEYOND WORK\n• Badminton championship · Harmonium / CCRT scholarship · NPTEL · Continuous learning\n\n📬 HIRING & CONTACT\n• Target roles · Summer 2027 availability · Full contact details · Resume\n\nI also support quick actions like jumping to any section, opening live project links, or opening the resume in a new tab.",
     actions: [
       { label: "Start with Overview", type: "prompt", target: "Give me a 30-second elevator pitch of Samarth." },
       { label: "Jump to Home", type: "section", target: "home" },
@@ -386,7 +387,7 @@ const introMessage = {
   id: "intro-message",
   role: "bot",
   text:
-    "Hi 👋 I'm Samarth's AI portfolio assistant. Ask me anything about his background, projects, skills, career journey, certifications, availability, or contact details. I can also jump you straight to any section or open the live projects.",
+    "Hi 👋 I'm Samarth's portfolio assistant. Ask me anything about his background, projects, skills, career journey, certifications, availability, or contact details. I can also jump you straight to any section or open the live projects.",
   actions: [
     { label: "Quick Overview", type: "prompt", target: "Give me a 30-second elevator pitch of Samarth." },
     { label: "Top Projects", type: "section", target: "projects" },
@@ -397,7 +398,7 @@ const introMessage = {
 
 const fallbackResponse = {
   text:
-    "Hmm — that specific phrasing isn't in my indexed portfolio knowledge yet. I'm strongest on Samarth's background, 3 projects, education, ranked skills & certifications, journey & leadership, badminton & music profile, Summer 2027 availability, resume, and contact details.\n\nTry rephrasing with keywords like 'projects', 'power bi', 'internship', 'skills', 'why hire', or click a suggestion below.",
+    "Hmm — that specific phrasing isn't in my indexed portfolio knowledge yet. I'm strongest on Samarth's background, 3 projects, education, skills & certifications, journey & leadership, badminton & music profile, Summer 2027 availability, resume, and contact details.\n\nTry rephrasing with keywords like 'projects', 'power bi', 'internship', 'skills', 'why hire', or click a suggestion below.",
   actions: [
     { label: "Elevator Pitch", type: "prompt", target: "Give me a 30-second elevator pitch of Samarth." },
     { label: "3 Projects Deep-dive", type: "prompt", target: "Walk me through his 3 strongest projects." },
@@ -851,7 +852,7 @@ export default function PortfolioChatbot({ darkMode = true }) {
                       <div>
                         <div className="flex items-center gap-2 mb-0.5">
                           <p className="mono text-[10px] font-extrabold uppercase tracking-[0.18em] bg-gradient-to-r from-[#06B6D4] via-[#2563EB] via-[#7C3AED] to-[#EC4899] bg-clip-text text-transparent drop-shadow-sm">
-                            Portfolio AI Assistant
+                            Portfolio Assistant
                           </p>
                           {hasGemini && useAI && (
                             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[9px] font-black text-white bg-gradient-to-r from-[#06B6D4] via-[#2563EB] to-[#7C3AED] shadow-[0_0_12px_rgba(37,99,235,0.45)] border border-white/20">
@@ -870,7 +871,7 @@ export default function PortfolioChatbot({ darkMode = true }) {
                     </div>
 
                     <div className="flex items-center gap-1.5">
-                      <button
+                      {hasGemini && <button
                         type="button"
                         onClick={() => setUseAI((v) => !v)}
                         className={`w-9 h-9 rounded-full flex items-center justify-center border transition-all ${
@@ -881,7 +882,7 @@ export default function PortfolioChatbot({ darkMode = true }) {
                             : "border-black/[0.08] dark:border-white/[0.1] bg-white/70 dark:bg-white/[0.05] text-[#9A9AB0] opacity-50 cursor-not-allowed"
                         }`}
                         aria-label="Toggle AI enhancement"
-                        title={hasGemini ? (useAI ? "Gemini enhancement ON" : "Gemini enhancement OFF") : "Set VITE_GEMINI_API_KEY to enable Gemini answers"}
+                        title={hasGemini ? (useAI ? "Gemini enhancement ON" : "Gemini enhancement OFF") : ""}
                         disabled={!hasGemini}
                         style={hasGemini && useAI ? { background: "linear-gradient(135deg, #06B6D4 0%, #2563EB 50%, #7C3AED 100%)" } : {}}
                       >
@@ -889,7 +890,7 @@ export default function PortfolioChatbot({ darkMode = true }) {
                           <path d="M12 2a5 5 0 0 1 5 5v3a5 5 0 0 1-10 0V7a5 5 0 0 1 5-5Z" />
                           <path d="M5 15a7 7 0 0 0 14 0M12 22v-4" />
                         </svg>
-                      </button>
+                      </button>}
                       <button
                         type="button"
                         onClick={clearChat}
@@ -1139,7 +1140,7 @@ export default function PortfolioChatbot({ darkMode = true }) {
                             <span className="w-2.5 h-2.5 rounded-full shadow-[0_0_10px_rgba(37,99,235,0.7)]" style={{ background: "#2563EB", animation: "pulseGlow 1.1s ease-out 120ms infinite" }} />
                             <span className="w-2.5 h-2.5 rounded-full shadow-[0_0_10px_rgba(124,58,237,0.7)]" style={{ background: "#7C3AED", animation: "pulseGlow 1.1s ease-out 240ms infinite" }} />
                             <span className="w-2.5 h-2.5 rounded-full shadow-[0_0_10px_rgba(236,72,153,0.7)] ml-0.5" style={{ background: "#EC4899", animation: "pulseGlow 1.1s ease-out 360ms infinite" }} />
-                            <span className="ml-2.5 text-[11.5px] font-black" style={{ color: darkMode ? "#C4B5FD" : "#7C3AED" }}>⚡ Samarth AI is thinking…</span>
+                            <span className="ml-2.5 text-[11.5px] font-black" style={{ color: darkMode ? "#C4B5FD" : "#7C3AED" }}>Finding an answer…</span>
                           </div>
                         </div>
                       </div>
@@ -1200,15 +1201,15 @@ export default function PortfolioChatbot({ darkMode = true }) {
                       {hasGemini
                         ? useAI
                           ? "⚡ Hybrid: Knowledge Base + Gemini AI · Esc to close"
-                          : "📚 Knowledge Base mode · Esc to close"
-                        : "📚 Knowledge Base mode · Set VITE_GEMINI_API_KEY for Gemini AI · Esc closes"}
+                          : "Answers come from this portfolio · Esc to close"
+                        : "Answers come from this portfolio · Esc to close"}
                     </span>
                     <span className="hidden dark:inline" style={{ color: "#B0B0C4" }}>
                       {hasGemini
                         ? useAI
                           ? "⚡ Hybrid: Knowledge Base + Gemini AI · Esc to close"
-                          : "📚 Knowledge Base mode · Esc to close"
-                        : "📚 Knowledge Base mode · Set VITE_GEMINI_API_KEY for Gemini AI · Esc closes"}
+                          : "Answers come from this portfolio · Esc to close"
+                        : "Answers come from this portfolio · Esc to close"}
                     </span>
                   </p>
                 </div>
@@ -1240,7 +1241,7 @@ export default function PortfolioChatbot({ darkMode = true }) {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style={{ background: "#10B981" }} />
               <span className="relative inline-flex rounded-full h-2.5 w-2.5" style={{ background: "#10B981", boxShadow: "0 0 0 2px rgba(16,185,129,0.25), 0 0 8px rgba(16,185,129,0.6)" }} />
             </span>
-            <span className="text-[12px] font-black tracking-wide drop-shadow-sm">💬 Chat with Samarth AI</span>
+            <span className="text-[12px] font-black tracking-wide drop-shadow-sm">💬 Ask about Samarth</span>
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="opacity-65 group-hover:translate-x-0.5 transition-transform" style={{ color: darkMode ? "#A78BFA" : "#7C3AED" }}>
               <path d="M5 12h14M12 5l7 7-7 7" />
             </svg>
