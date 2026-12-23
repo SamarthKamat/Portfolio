@@ -35,6 +35,10 @@ It calculates a measure with a changed filter. I used it to count only late orde
 **Does late delivery cause bad reviews?**
 The link is strong, but this data alone does not prove cause. Product quality could also matter.
 
+**Why were November, February and March so bad?**
+November 2017 was the busiest month and includes Black Friday. February and March 2018 were not unusually
+busy, so something else went wrong. The data does not say what, so I would ask the delivery team.
+
 **What would you improve?**
 I would check whether the delay came from the seller or the delivery company.
 

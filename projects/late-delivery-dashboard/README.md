@@ -22,7 +22,8 @@ Based on 96,203 delivered orders, January 2017 to August 2018.
 **Recommendation**
 1. **Start with Rio de Janeiro.** Ceará (CE) has a slightly higher late percentage, but RJ has about
    8 times as many late orders. If RJ matched SP's rate, there would be about 940 fewer late orders.
-2. **Prepare for busy months.** Add delivery capacity or promise more realistic dates.
+2. **Find out what went wrong in those 3 months.** November 2017 was the busiest month (it includes
+   Black Friday), but February and March 2018 were not unusually busy, so order volume alone does not explain it.
 
 **Limit:** The data shows late orders have lower ratings. It does not prove that lateness is the only cause.
 
@@ -38,7 +39,23 @@ This creates `data/orders_clean.csv` and prints the answers.
 - `sql/01_clean_data.sql` joins the 4 tables into one row per order
 - `sql/02_analysis.sql` answers 5 business questions
 
-## Build the dashboard in Power BI Desktop
+## Open the ready-made dashboard
+
+You need Power BI Desktop (free, Windows).
+
+1. Create the folder `C:\Projects` and put `orders_clean.csv` in it.
+2. Open `powerbi/LateDelivery.pbip`.
+3. Click **Refresh** to load the data. If Power BI asks for permission to read the file, allow it.
+4. If your file is in another folder, go to **Transform data > Edit parameters** and change `DataFile`.
+5. Compare it with the preview pictures below and with the check numbers in Step 6.
+
+The file passed Microsoft's published format checks, but it was created without Power BI Desktop.
+If it does not open, build the dashboard with the steps below.
+
+![Page 1 preview](preview_page1.png)
+![Page 2 preview](preview_page2.png)
+
+## Or build it yourself (best for learning)
 
 ### Step 1: Load the data
 1. **Home > Get data > Text/CSV**, choose `orders_clean.csv`, then click **Transform Data**.
