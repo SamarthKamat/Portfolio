@@ -71,8 +71,6 @@ export default function ContactSection() {
       className="py-24 px-6 lg:px-8 relative overflow-hidden"
       style={{ background: 'linear-gradient(160deg, rgba(37,99,235,0.05) 0%, rgba(124,58,237,0.07) 35%, rgba(6,182,212,0.05) 100%)' }}
     >
-      <div className="absolute top-10 -left-24 w-[480px] h-[480px] rounded-full opacity-25 blur-3xl pointer-events-none" style={{ background: 'radial-gradient(circle, #7C3AED, transparent 60%)' }} />
-      <div className="absolute bottom-0 -right-16 w-[460px] h-[460px] rounded-full opacity-20 blur-3xl pointer-events-none" style={{ background: 'radial-gradient(circle, #06B6D4, transparent 60%)' }} />
       <div className="absolute inset-0 bg-grid-lines opacity-[0.04] dark:opacity-[0.06] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">

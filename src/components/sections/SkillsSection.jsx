@@ -118,10 +118,6 @@ export default function SkillsSection() {
   return (
     <section id="skills" className="relative py-24 px-5 sm:px-6 lg:px-8 overflow-hidden">
       <div className="absolute inset-0 bg-grid-lines opacity-20 pointer-events-none"/>
-      <div className="absolute top-0 left-1/4 w-[480px] h-[480px] rounded-full opacity-[0.15] blur-[120px] pointer-events-none"
-           style={{ background: 'radial-gradient(circle, #2563EB, transparent 60%)' }}/>
-      <div className="absolute -bottom-40 right-0 w-[520px] h-[520px] rounded-full opacity-[0.12] blur-[120px] pointer-events-none"
-           style={{ background: 'radial-gradient(circle, #EC4899, transparent 60%)' }}/>
 
       <div className="relative max-w-7xl mx-auto">
         <Reveal>

@@ -433,8 +433,6 @@ export default function ProjectsSection() {
       className="py-24 px-6 lg:px-8 relative overflow-hidden"
       style={{ background: 'linear-gradient(180deg, rgba(124,58,237,0.06) 0%, rgba(6,182,212,0.04) 60%, rgba(236,72,153,0.04) 100%)' }}
     >
-      <div className="absolute -top-32 -right-24 w-[500px] h-[500px] rounded-full opacity-30 blur-3xl pointer-events-none" style={{ background: 'radial-gradient(circle, #7C3AED, transparent 60%)' }} />
-      <div className="absolute top-1/3 -left-24 w-[420px] h-[420px] rounded-full opacity-20 blur-3xl pointer-events-none" style={{ background: 'radial-gradient(circle, #06B6D4, transparent 60%)' }} />
       <div className="absolute inset-0 bg-grid-lines opacity-[0.035] dark:opacity-[0.07] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">

@@ -57,12 +57,6 @@ export default function HomeSection() {
         className="relative pt-[112px] pb-20 px-5 sm:px-6 lg:px-8 overflow-hidden"
       >
         <div className="absolute inset-0 bg-grid-dots opacity-40 pointer-events-none" />
-        <div className="absolute -top-40 -left-32 w-[540px] h-[540px] rounded-full opacity-[0.18] blur-[120px] pointer-events-none"
-             style={{ background: 'radial-gradient(circle, #EC4899, transparent 60%)' }} />
-        <div className="absolute top-0 -right-32 w-[540px] h-[540px] rounded-full opacity-[0.18] blur-[120px] pointer-events-none"
-             style={{ background: 'radial-gradient(circle, #2563EB, transparent 60%)' }} />
-        <div className="absolute bottom-0 left-1/3 w-[400px] h-[400px] rounded-full opacity-[0.12] blur-[100px] pointer-events-none"
-             style={{ background: 'radial-gradient(circle, #7C3AED, transparent 60%)' }} />
 
         <div className="relative max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-[minmax(0,1fr)_500px] gap-14 lg:gap-16 items-center">

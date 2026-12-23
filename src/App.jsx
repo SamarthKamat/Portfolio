@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import FluidBackground from './components/FluidBackground'
 import Nav from './components/Nav'
 import HomeSection from './components/sections/HomeSection'
 import AboutSection from './components/sections/AboutSection'
@@ -21,7 +22,8 @@ export default function App() {
   }, [darkMode])
 
   return (
-    <div className="bg-[#FAFAF8] dark:bg-[#0D0D0D] text-[#141414] dark:text-[#F5F5F4] transition-colors duration-300 min-h-screen">
+    <div className="relative isolate bg-[#FAFAF8] dark:bg-[#0D0D0D] text-[#141414] dark:text-[#F5F5F4] transition-colors duration-300 min-h-screen">
+      <FluidBackground darkMode={darkMode} />
       <Nav darkMode={darkMode} setDarkMode={setDarkMode} />
       <main>
         <HomeSection />

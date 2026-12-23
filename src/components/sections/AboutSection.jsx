@@ -87,10 +87,6 @@ export default function AboutSection() {
   return (
     <section id="about" className="relative py-24 px-5 sm:px-6 lg:px-8 overflow-hidden">
       <div className="absolute inset-0 bg-grid-dots opacity-30 pointer-events-none"/>
-      <div className="absolute -top-20 right-0 w-[500px] h-[500px] rounded-full opacity-[0.15] blur-[110px] pointer-events-none"
-           style={{ background: 'radial-gradient(circle, #F59E0B, transparent 60%)' }} />
-      <div className="absolute -bottom-32 -left-20 w-[500px] h-[500px] rounded-full opacity-[0.12] blur-[110px] pointer-events-none"
-           style={{ background: 'radial-gradient(circle, #7C3AED, transparent 60%)' }} />
 
       <div className="relative max-w-7xl mx-auto">
         <Reveal>
