@@ -14,7 +14,7 @@ const interestPills = [
 
 const proof = [
   { value: 'ITG Goa', label: 'Data analytics & software internship, 2025' },
-  { value: '3 live projects', label: 'Power BI, generative AI and machine learning' },
+  { value: '4 live projects', label: 'SQL, Power BI, generative AI and machine learning' },
   { value: '8.37 CGPA', label: 'B.E. Computer Engineering, till 7th semester' },
   { value: '1st place', label: 'TEKFEST 2.0 Escape Room, 2025' },
 ]

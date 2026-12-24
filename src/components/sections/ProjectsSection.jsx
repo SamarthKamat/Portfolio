@@ -57,7 +57,54 @@ function Flow({ steps }) {
   )
 }
 
+function ActionsVisual() {
+  const rows = [
+    { tag: 'Losing money', title: 'Raise prices on items sold below cost', value: '₹1,302', note: 'lost in 90 days' },
+    { tag: 'Running out', title: 'Reorder 7 items this week', value: '₹33,534', note: 'of weekly sales' },
+    { tag: 'Stuck stock', title: 'Clear 4 items that stopped selling', value: '₹32,049', note: 'cash tied up' },
+  ]
+  return (
+    <figure className="w-full">
+      <p className="text-sm font-medium text-[#3F3F50] dark:text-[#D4D4E0] mb-2">What the shop owner sees first</p>
+      <ul>
+        {rows.map((row) => (
+          <li key={row.tag} className="flex items-start justify-between gap-4 py-4 border-b border-black/[0.08] dark:border-white/10 last:border-b-0">
+            <div>
+              <p className="text-sm text-muted">{row.tag}</p>
+              <p className="text-[15px] font-semibold text-[#0B0B12] dark:text-white">{row.title}</p>
+            </div>
+            <div className="text-right shrink-0">
+              <p className="font-display text-xl font-bold text-[#0B0B12] dark:text-white">{row.value}</p>
+              <p className="text-xs text-muted">{row.note}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <figcaption className="mt-3 text-xs text-muted">From the built-in sample shop, which uses invented data.</figcaption>
+    </figure>
+  )
+}
+
 const projects = [
+  {
+    id: 'shop-sales-analyst',
+    url: 'https://shop-sales-analyst.onrender.com',
+    demo: 'Open live app',
+    kind: 'Data product',
+    title: 'Shop Sales Analyst',
+    result: 'Turns a shop’s sales file into a short list of actions, each with a rupee amount.',
+    summary:
+      'A web app for small shop owners. They upload an Excel or CSV export and see what loses money, what to reorder and which stock is stuck, then share the report on WhatsApp.',
+    stack: ['Python', 'SQL (DuckDB)', 'pandas', 'Streamlit', 'Plotly'],
+    visual: <ActionsVisual />,
+    study: [
+      ['The question', 'Small shops already have sales data in their billing software. How can an owner act on it without an analyst?'],
+      ['The data', 'The shop’s own Excel or CSV export. The app handles title rows, total rows, returns and mixed number formats. The demo uses invented data.'],
+      ['What I built', 'A cleaning step, seven SQL queries using CTEs and window functions, and plain rules that turn the results into pricing, reorder and clearance actions. Reports export to Excel and WhatsApp.'],
+      ['Key decisions', 'The advice uses fixed rules, not AI, so every number can be traced to a query. Customer names are replaced with codes, and uploads are not saved.'],
+      ['Limits', 'Reorder quantities use the last 30 days’ average, so they do not allow for festivals or expiry dates. The next step is testing it with real shops.'],
+    ],
+  },
   {
     id: 'retail-sales',
     url: 'https://app.powerbi.com/view?r=eyJrIjoiMDUwNjdiNGQtMjZiNi00YTE4LTgzZmItOTU5M2M1OWMwZGQyIiwidCI6IjFmNDM2ODQxLWZkMzEtNGFhYy1iNDkyLTlkMWI2OTJjMTU3YiIsImMiOjEwfQ%3D%3D&pageName=f4ea9e8b45a4ae323ccb',
@@ -191,7 +238,7 @@ export default function ProjectsSection() {
       <div className="max-w-7xl mx-auto">
         <SectionHeading
           eyebrow="Projects"
-          intro="Three projects, all live. Open the demo, or read the case study for the question, the method and what I found."
+          intro="Four projects, all live. Open the demo, or read the case study for the question, the method and what I found."
         >
           Work you can <span className="text-gradient-sunset">open and try.</span>
         </SectionHeading>

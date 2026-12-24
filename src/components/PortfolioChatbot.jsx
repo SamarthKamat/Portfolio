@@ -7,7 +7,7 @@ const STORAGE_KEY = "samarth-portfolio-chatbot-history-v3"
 
 const quickPrompts = [
   "Give me a 30-second elevator pitch of Samarth.",
-  "Walk me through his 3 strongest projects.",
+  "Walk me through his 4 strongest projects.",
   "What roles is he targeting right now?",
   "Summarize his technical stack and certifications.",
 ]
@@ -109,23 +109,36 @@ const knowledgeTopics = [
   },
   {
     id: "projects_overview",
-    title: "Projects Overview (All 3)",
+    title: "Projects Overview (All 4)",
     keywords: ["projects", "all projects", "overview of projects", "project list", "what projects", "portfolio projects", "case studies", "featured work", "major projects", "his work", "body of work"],
     answer:
-      "Samarth has three flagship projects showcased on the portfolio, covering Business Intelligence / Power BI, Gen-AI application development, and ML engineering with deployment:\n\n① Retail Sales Analytics Dashboard — Power BI + DAX\n② AI-Powered Global Briefing Platform — Gemini API + Claim-Level Fact Verification\n③ Speech-Based Multi-Disease Detection — Stacked LSTM + Flask Deployment\n\nClick any action below to jump straight to the Projects section or open the live apps.",
+      "Samarth has four flagship projects showcased on the portfolio, covering SQL analytics apps, Business Intelligence / Power BI, Gen-AI application development, and ML engineering with deployment:\n\n① Shop Sales Analyst — Python + SQL (DuckDB) + Streamlit\n② Retail Sales Analytics Dashboard — Power BI + DAX\n③ AI-Powered Global Briefing Platform — Gemini API + Claim-Level Fact Verification\n④ Speech-Based Multi-Disease Detection — Stacked LSTM + Flask Deployment\n\nClick any action below to jump straight to the Projects section or open the live apps.",
     actions: [
       { label: "Projects Section", type: "section", target: "projects" },
+      { label: "Shop Sales Analyst Live", type: "link", href: "https://shop-sales-analyst.onrender.com", target: "_blank" },
       { label: "Retail Dashboard Live", type: "link", href: "https://app.powerbi.com/view?r=eyJrIjoiMDUwNjdiNGQtMjZiNi00YTE4LTgzZmItOTU5M2M1OWMwZGQyIiwidCI6IjFmNDM2ODQxLWZkMzEtNGFhYy1iNDkyLTlkMWI2OTJjMTU3YiIsImMiOjEwfQ%3D%3D&pageName=f4ea9e8b45a4ae323ccb", target: "_blank" },
       { label: "AI Briefing App Live", type: "link", href: "https://worldlensai.netlify.app/", target: "_blank" },
       { label: "Disease Detection Live", type: "link", href: "https://multi-disease-detection.netlify.app/", target: "_blank" },
     ],
   },
   {
+    id: "shop_sales_deep",
+    title: "Shop Sales Analyst — Deep Dive",
+    keywords: ["shop sales", "shop sales analyst", "sales analyst app", "streamlit", "duckdb", "sql project", "reorder", "stuck stock", "case study 1", "first project"],
+    answer:
+      "Project 1: Shop Sales Analyst\n\nWhat it does: A small shop owner uploads an Excel or CSV sales export and gets a short list of actions, each with a rupee amount: items sold below cost, items to reorder and stock that stopped selling.\n\nHow it works:\n• pandas cleans messy billing exports\n• SQL on DuckDB (CTEs and window functions) calculates every figure\n• Plain rules, not AI, create the advice\n• Reports export to Excel and WhatsApp\n\nThe demo uses invented data. Customer names are replaced with codes and uploads are not saved.\n\nLive app: shop-sales-analyst.onrender.com (the first visit can take about a minute to load)",
+    actions: [
+      { label: "Open Shop Sales Analyst", type: "link", href: "https://shop-sales-analyst.onrender.com", target: "_blank" },
+      { label: "View Code", type: "link", href: "https://github.com/SamarthKamat/shop-sales-analyst", target: "_blank" },
+      { label: "Projects Section", type: "section", target: "projects" },
+    ],
+  },
+  {
     id: "retail_dashboard_deep",
     title: "Retail Sales Analytics Dashboard — Deep Dive",
-    keywords: ["retail dashboard", "retail sales", "power bi dashboard", "dax dashboard", "maharashtra", "furniture", "profit swing", "sales analysis", "kpi cards", "slicers", "case study 1", "first project"],
+    keywords: ["retail dashboard", "retail sales", "power bi dashboard", "dax dashboard", "maharashtra", "furniture", "profit swing", "sales analysis", "kpi cards", "slicers", "case study 2", "second project"],
     answer:
-      "Project 1: Retail Sales Analytics Dashboard\n\nPlatform: Power BI with custom DAX measures\n\nWhat it does: End-to-end business intelligence analysis of multi-state retail sales across states and product categories.\n\nKey findings:\n• Top profit-generating state: Maharashtra\n• Leading category: Furniture (62.6% of quantity sold)\n• Monthly profit moved from -₹3.7K (May) to +₹10.3K (November)\n\nBuilt with: KPI cards, slicers and DAX-based visuals.\n\nLive dashboard link is available via the buttons below.",
+      "Project 2: Retail Sales Analytics Dashboard\n\nPlatform: Power BI with custom DAX measures\n\nWhat it does: End-to-end business intelligence analysis of multi-state retail sales across states and product categories.\n\nKey findings:\n• Top profit-generating state: Maharashtra\n• Leading category: Furniture (62.6% of quantity sold)\n• Monthly profit moved from -₹3.7K (May) to +₹10.3K (November)\n\nBuilt with: KPI cards, slicers and DAX-based visuals.\n\nLive dashboard link is available via the buttons below.",
     actions: [
       { label: "Open Live Dashboard", type: "link", href: "https://app.powerbi.com/view?r=eyJrIjoiMDUwNjdiNGQtMjZiNi00YTE4LTgzZmItOTU5M2M1OWMwZGQyIiwidCI6IjFmNDM2ODQxLWZkMzEtNGFhYy1iNDkyLTlkMWI2OTJjMTU3YiIsImMiOjEwfQ%3D%3D&pageName=f4ea9e8b45a4ae323ccb", target: "_blank" },
       { label: "Projects Section", type: "section", target: "projects" },
@@ -134,9 +147,9 @@ const knowledgeTopics = [
   {
     id: "ai_briefing_deep",
     title: "AI-Powered Global Briefing Platform — Deep Dive",
-    keywords: ["ai briefing", "global briefing", "gemini project", "gemini api", "fact check", "fact verification", "claim level", "worldlens", "news app", "case study 2", "second project", "briefing platform", "genai project"],
+    keywords: ["ai briefing", "global briefing", "gemini project", "gemini api", "fact check", "fact verification", "claim level", "worldlens", "news app", "case study 3", "third project", "briefing platform", "genai project"],
     answer:
-      "Project 2: AI-Powered Global Briefing Platform (WorldLens AI)\n\nCore idea: Use LLMs to generate fast, readable topic-wise news briefings — but then fight AI hallucinations by verifying each generated claim against originally cited sources in real time.\n\nPipeline architecture:\n① GEMINI step: Generate concise briefings on user-selected topics with cited news sources.\n② VERIFY step: Cross-check every claim against its cited source article.\n③ FLAG step: Surface unsupported or misleading statements so the reader knows what is verified vs what the LLM may have invented.\n\nThis solves a real pain point in Gen-AI news products: readability without sacrificing accuracy.\n\nTech stack: Gemini API, React-based frontend, real-time verification logic.\n\nLive app: worldlensai.netlify.app",
+      "Project 3: AI-Powered Global Briefing Platform (WorldLens AI)\n\nCore idea: Use LLMs to generate fast, readable topic-wise news briefings — but then fight AI hallucinations by verifying each generated claim against originally cited sources in real time.\n\nPipeline architecture:\n① GEMINI step: Generate concise briefings on user-selected topics with cited news sources.\n② VERIFY step: Cross-check every claim against its cited source article.\n③ FLAG step: Surface unsupported or misleading statements so the reader knows what is verified vs what the LLM may have invented.\n\nThis solves a real pain point in Gen-AI news products: readability without sacrificing accuracy.\n\nTech stack: Gemini API, React-based frontend, real-time verification logic.\n\nLive app: worldlensai.netlify.app",
     actions: [
       { label: "Open WorldLens AI", type: "link", href: "https://worldlensai.netlify.app/", target: "_blank" },
       { label: "Projects Section", type: "section", target: "projects" },
@@ -146,9 +159,9 @@ const knowledgeTopics = [
   {
     id: "disease_detection_deep",
     title: "Speech-Based Multi-Disease Detection — Deep Dive",
-    keywords: ["disease detection", "speech detection", "lstm project", "stacked lstm", "flask app", "clinical ai", "audio feature", "keras", "tensorflow", "speech model", "case study 3", "third project", "ml project"],
+    keywords: ["disease detection", "speech detection", "lstm project", "stacked lstm", "flask app", "clinical ai", "audio feature", "keras", "tensorflow", "speech model", "case study 4", "fourth project", "ml project"],
     answer:
-      "Project 3: Speech-Based Multi-Disease Detection System\n\nConcept: Use human speech as a non-invasive screening signal for multi-disease detection. The hypothesis is that clinically relevant audio markers exist in speech for multiple conditions.\n\nHow it works:\n① Engineered audio features are fused with deep audio embeddings.\n② Phase 1 (stacked LSTM) screens healthy vs at-risk speech: 92.06% accuracy.\n③ Phase 2 classifies the condition: 70.37% multi-class accuracy.\n\nIt runs as a Flask-powered web app. It is an academic prototype, not a medical device.\n\nLive app: multi-disease-detection.netlify.app",
+      "Project 4: Speech-Based Multi-Disease Detection System\n\nConcept: Use human speech as a non-invasive screening signal for multi-disease detection. The hypothesis is that clinically relevant audio markers exist in speech for multiple conditions.\n\nHow it works:\n① Engineered audio features are fused with deep audio embeddings.\n② Phase 1 (stacked LSTM) screens healthy vs at-risk speech: 92.06% accuracy.\n③ Phase 2 classifies the condition: 70.37% multi-class accuracy.\n\nIt runs as a Flask-powered web app. It is an academic prototype, not a medical device.\n\nLive app: multi-disease-detection.netlify.app",
     actions: [
       { label: "Open Disease Detection App", type: "link", href: "https://multi-disease-detection.netlify.app/", target: "_blank" },
       { label: "Projects Section", type: "section", target: "projects" },
@@ -339,7 +352,7 @@ const knowledgeTopics = [
     title: "What Recruiters / Companies Should Know",
     keywords: ["recruiters", "companies", "for recruiters", "hiring managers", "what should i know as a recruiter", "i am hiring", "if i am a recruiter", "looking to hire", "as an employer", "company fit", "ideal role"],
     answer:
-      `If you are a recruiter or hiring manager, here is the compressed case for Samarth:\n\n▸ Ideal roles: Summer 2027 internships OR full-time roles in Business Analytics · Data Analytics · Product Analytics · Business Intelligence · Strategy & Consulting.\n\n▸ Why he stands out: Computer Engineering degree + PGDM Big Data Analytics = rare combination. Most candidates can either build analytical outputs OR ship code. Samarth does both, and can present to leadership with a business-school framework.\n\n▸ Proof of delivery: Published Power BI dashboard · Live React/Gemini AI application · Flask-deployed speech ML model · React/Flask TTS app from internship.\n\n▸ Soft-signal validation: 1st place at TEKFEST (time-pressured analytical competition) · Goa University badminton champion (competitive discipline) · 2+ years team auction strategy + event leadership.\n\n▸ Reach him at samarth.kamat2026b@gim.ac.in · ${PHONE_LABEL} · linkedin.com/in/samarthkamat`,
+      `If you are a recruiter or hiring manager, here is the compressed case for Samarth:\n\n▸ Ideal roles: Summer 2027 internships OR full-time roles in Business Analytics · Data Analytics · Product Analytics · Business Intelligence · Strategy & Consulting.\n\n▸ Why he stands out: Computer Engineering degree + PGDM Big Data Analytics = rare combination. Most candidates can either build analytical outputs OR ship code. Samarth does both, and can present to leadership with a business-school framework.\n\n▸ Proof of delivery: Live SQL and Python shop analytics app · Published Power BI dashboard · Live React/Gemini AI application · Flask-deployed speech ML model · React/Flask TTS app from internship.\n\n▸ Soft-signal validation: 1st place at TEKFEST (time-pressured analytical competition) · Goa University badminton champion (competitive discipline) · 2+ years team auction strategy + event leadership.\n\n▸ Reach him at samarth.kamat2026b@gim.ac.in · ${PHONE_LABEL} · linkedin.com/in/samarthkamat`,
     actions: [
       { label: "Email Him Directly", type: "link", href: "mailto:samarth.kamat2026b@gim.ac.in" },
       { label: "Open LinkedIn", type: "link", href: "https://linkedin.com/in/samarthkamat", target: "_blank" },
@@ -351,10 +364,10 @@ const knowledgeTopics = [
     title: "Greeting & Intro",
     keywords: ["hi", "hello", "hey", "yo", "hola", "good morning", "good afternoon", "good evening", "greetings", "hey there"],
     answer:
-      "Hi 👋 I'm Samarth's portfolio assistant. I can answer any question about his background, education, 3 flagship projects, technical stack, certifications, internship and leadership experience, availability for Summer 2027 internships and full-time roles, and contact details.\n\nQuick suggestions:\n• 'Give me an elevator pitch of Samarth'\n• 'Walk me through his 3 projects'\n• 'What roles is he targeting?'\n• 'How do I contact him?'",
+      "Hi 👋 I'm Samarth's portfolio assistant. I can answer any question about his background, education, 4 flagship projects, technical stack, certifications, internship and leadership experience, availability for Summer 2027 internships and full-time roles, and contact details.\n\nQuick suggestions:\n• 'Give me an elevator pitch of Samarth'\n• 'Walk me through his 4 projects'\n• 'What roles is he targeting?'\n• 'How do I contact him?'",
     actions: [
       { label: "Elevator Pitch", type: "prompt", target: "Give me a 30-second elevator pitch of Samarth." },
-      { label: "3 Key Projects", type: "prompt", target: "Walk me through his 3 strongest projects." },
+      { label: "4 Key Projects", type: "prompt", target: "Walk me through his 4 strongest projects." },
       { label: "Contact Samarth", type: "section", target: "contact" },
     ],
   },
@@ -375,7 +388,7 @@ const knowledgeTopics = [
     title: "Chatbot Capabilities / Help",
     keywords: ["help", "what can you do", "capabilities", "features", "how to use", "who are you", "what are you", "how does this work", "commands"],
     answer:
-      "I'm Samarth's built-in portfolio assistant. Here is everything I can help with:\n\n🤵 PROFILE\n• Elevator pitch, background, differentiators, why hire, 4-step work approach\n\n🎓 EDUCATION\n• PGDM at GIM, B.E. Computer Engineering, HSC, SSC, full timeline\n\n💼 PROJECTS\n• All 3 flagship projects · Power BI Retail Dashboard · Gemini AI Briefing · Stacked LSTM speech disease detection · Live app links\n\n🛠️ SKILLS & CERTS\n• Ranked core proficiencies · Full skills by category · All 5 certifications\n\n🚀 JOURNEY\n• ITG internship · Badminton leadership · TEKFEST 1st place · Auction strategy\n\n🏸 BEYOND WORK\n• Badminton championship · Harmonium / CCRT scholarship · NPTEL · Continuous learning\n\n📬 HIRING & CONTACT\n• Target roles · Summer 2027 availability · Full contact details · Resume\n\nI also support quick actions like jumping to any section, opening live project links, or opening the resume in a new tab.",
+      "I'm Samarth's built-in portfolio assistant. Here is everything I can help with:\n\n🤵 PROFILE\n• Elevator pitch, background, differentiators, why hire, 4-step work approach\n\n🎓 EDUCATION\n• PGDM at GIM, B.E. Computer Engineering, HSC, SSC, full timeline\n\n💼 PROJECTS\n• All 4 flagship projects · Shop Sales Analyst · Power BI Retail Dashboard · Gemini AI Briefing · Stacked LSTM speech disease detection · Live app links\n\n🛠️ SKILLS & CERTS\n• Ranked core proficiencies · Full skills by category · All 5 certifications\n\n🚀 JOURNEY\n• ITG internship · Badminton leadership · TEKFEST 1st place · Auction strategy\n\n🏸 BEYOND WORK\n• Badminton championship · Harmonium / CCRT scholarship · NPTEL · Continuous learning\n\n📬 HIRING & CONTACT\n• Target roles · Summer 2027 availability · Full contact details · Resume\n\nI also support quick actions like jumping to any section, opening live project links, or opening the resume in a new tab.",
     actions: [
       { label: "Start with Overview", type: "prompt", target: "Give me a 30-second elevator pitch of Samarth." },
       { label: "Jump to Home", type: "section", target: "home" },
@@ -398,10 +411,10 @@ const introMessage = {
 
 const fallbackResponse = {
   text:
-    "Hmm — that specific phrasing isn't in my indexed portfolio knowledge yet. I'm strongest on Samarth's background, 3 projects, education, skills & certifications, journey & leadership, badminton & music profile, Summer 2027 availability, resume, and contact details.\n\nTry rephrasing with keywords like 'projects', 'power bi', 'internship', 'skills', 'why hire', or click a suggestion below.",
+    "Hmm — that specific phrasing isn't in my indexed portfolio knowledge yet. I'm strongest on Samarth's background, 4 projects, education, skills & certifications, journey & leadership, badminton & music profile, Summer 2027 availability, resume, and contact details.\n\nTry rephrasing with keywords like 'projects', 'power bi', 'internship', 'skills', 'why hire', or click a suggestion below.",
   actions: [
     { label: "Elevator Pitch", type: "prompt", target: "Give me a 30-second elevator pitch of Samarth." },
-    { label: "3 Projects Deep-dive", type: "prompt", target: "Walk me through his 3 strongest projects." },
+    { label: "4 Projects Deep-dive", type: "prompt", target: "Walk me through his 4 strongest projects." },
     { label: "Hire Him →", type: "prompt", target: "Why should we hire Samarth?" },
     { label: "Contact Details", type: "section", target: "contact" },
   ],
@@ -531,7 +544,7 @@ async function callGemini(userQuestion, contextText) {
   const model = (import.meta.env.VITE_GEMINI_MODEL || "gemini-2.0-flash").trim()
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`
 
-  const systemInstruction = `You are an AI assistant embedded in Samarth Ravindra Kamat's personal portfolio website. Answer the user's question based ONLY on the provided PORTFOLIO CONTEXT block below. Be accurate, concise, professional, and recruiter-friendly. Never invent information not in the context. If the context doesn't contain the answer, say so honestly and guide the user to ask about Samarth's background, 3 projects, skills, certifications, career journey, availability for Summer 2027 internships or full-time roles, resume, or contact details. Always frame answers in the third person (he/him/his). Use bullet points for lists if helpful. Use the exact numbers and facts from the context only.
+  const systemInstruction = `You are an AI assistant embedded in Samarth Ravindra Kamat's personal portfolio website. Answer the user's question based ONLY on the provided PORTFOLIO CONTEXT block below. Be accurate, concise, professional, and recruiter-friendly. Never invent information not in the context. If the context doesn't contain the answer, say so honestly and guide the user to ask about Samarth's background, 4 projects, skills, certifications, career journey, availability for Summer 2027 internships or full-time roles, resume, or contact details. Always frame answers in the third person (he/him/his). Use bullet points for lists if helpful. Use the exact numbers and facts from the context only.
 
 PORTFOLIO CONTEXT:
 ${contextText}`
