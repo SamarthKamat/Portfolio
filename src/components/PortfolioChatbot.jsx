@@ -340,7 +340,7 @@ const knowledgeTopics = [
     title: "Resume / CV",
     keywords: ["resume", "cv", "curriculum vitae", "bio data", "download resume", "view resume", "detailed resume", "full resume", "whats on the resume"],
     answer:
-      `The portfolio includes a full, ATS-friendly PDF resume: "${RESUME_FILENAME}".\n\nThe resume (and this entire portfolio) comprehensively covers:\n\n✓ Complete Education Timeline (PGDM → B.E. → HSC → SSC)\n✓ 3 Flagship Projects (Retail BI Dashboard · AI Briefing Platform · Speech LSTM Disease Detection)\n✓ Core Technical Skills & Tools\n✓ Certifications & Scholarships (Google AI Essentials · Be10X · NPTEL · CCRT)\n✓ Internship and Professional Experience (ITG Goa Industrial Trainee)\n✓ Positions of Responsibility & Leadership\n✓ Sports & Extracurricular Achievements\n\nUse the buttons below to download the PDF or open it in a new tab.`,
+      `The portfolio includes a full, ATS-friendly PDF resume: "${RESUME_FILENAME}".\n\nThe resume covers:\n\n✓ Complete Education Timeline (PGDM → B.E. → HSC → SSC)\n✓ 5 Projects (Loan Default Predictor · Shop Sales Analyst · Retail BI Dashboard · AI Briefing Platform · Profit Prediction)\n✓ Core Technical Skills & Tools\n✓ Certifications (Google AI Essentials · Power BI · NPTEL)\n✓ Internship and Professional Experience (ITG Goa Industrial Trainee)\n✓ Positions of Responsibility & Leadership\n✓ Sports & Extracurricular Achievements\n\nUse the buttons below to download the PDF or open it in a new tab.`,
     actions: [
       { label: "📥 Download Resume PDF", type: "resume_download" },
       { label: "👁️ View Resume in Tab", type: "resume_view" },
